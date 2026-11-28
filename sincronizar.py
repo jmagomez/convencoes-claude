@@ -41,15 +41,17 @@ DESTINO = "CONVENCOES-COMUNS.md"
 CLAUDE_MD = "CLAUDE.md"
 IMPORT = f"@{DESTINO}"
 
+# O bloco acrescentado ao CLAUDE.md e texto de leitura, nao comentario de
+# codigo: por isso vai com acento, como o resto da prosa desses arquivos.
 BLOCO = f"""
-## Convencoes comuns a todos os pipelines
+## Convenções comuns a todos os pipelines
 
 {IMPORT}
 
-Esse arquivo e uma copia sincronizada de
-https://github.com/jmagomez/convencoes-claude. Nao edite a copia: a proxima
-sincronizacao a sobrescreve sem avisar. Mude a fonte e deixe o workflow
-"Sincronizar convencoes" trazer a mudanca de volta.
+Esse arquivo é uma cópia sincronizada de
+https://github.com/jmagomez/convencoes-claude. Não edite a cópia daqui: a
+próxima sincronização a sobrescreve sem avisar. Mude a fonte, e o workflow
+"Sincronizar convenções" traz a mudança de volta.
 """
 
 
