@@ -62,6 +62,11 @@ repo-destino/CONVENCOES-COMUNS.md        ← commitado, via PR
   da execução traz o link de um clique para abrir o PR à mão.
 - **Cron suspenso por inatividade**: o GitHub desliga `schedule` em repositório
   sem commit por 60 dias. O clique manual continua valendo.
+- **O PR de sincronização não dispara CI.** Commit empurrado com o
+  `GITHUB_TOKEN` não aciona workflow — é como o GitHub evita laço infinito. O
+  PR muda só markdown, então a perda é pequena, mas a regra de "PR com CI
+  verde" não vale para ele, e o corpo do PR diz isso. Quem quiser CI aqui
+  precisa de um PAT, com o custo que a escolha original rejeitou.
 
 ## O que este desenho não resolve
 

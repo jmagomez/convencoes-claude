@@ -38,7 +38,12 @@ CORPO="Sincronizacao automatica de \`CONVENCOES-COMUNS.md\` a partir de
 O que mudou nesta rodada: ${RESUMO}.
 
 A copia neste repositorio nao e fonte. Para alterar uma regra, altere o
-arquivo canonico; a proxima rodada traz a mudanca para ca."
+arquivo canonico; a proxima rodada traz a mudanca para ca.
+
+**Este PR nao tem CI.** Commit empurrado com o GITHUB_TOKEN nao dispara
+workflow (o GitHub evita assim o laco infinito). So dois arquivos markdown
+mudam, mas a regra de 'PR com CI verde' nao se aplica aqui, e e melhor dizer
+isso do que deixar a ausencia passar por aprovacao."
 
 if gh pr create --base "$BASE" --head "$RAMO" \
      --title "Sincroniza as convencoes comuns" --body "$CORPO" 2> /tmp/erro_pr.txt; then
