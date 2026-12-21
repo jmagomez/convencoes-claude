@@ -75,6 +75,21 @@ repositórios não existe no Claude Code, então a escolha real é entre duplica
 com um robô conferindo, ou duplicar com gente esquecendo. O PR é o ponto de
 controle — ele mostra o diff antes de qualquer coisa entrar.
 
-Este repositório ainda não tem CI próprio. Os testes rodam com
-`python -m pytest tests -q` e devem ser rodados antes de mexer em
-`sincronizar.py`.
+## CI
+
+Desde 21/12/2026 existe `ci.yml`, em `push` na `main` e em **todo pull request**:
+`python -m pytest tests -q`, `python -m py_compile sincronizar.py` e `bash -n abrir_pr.sh`.
+
+Este é, dos onze repositórios, o que mais precisava de gate — e era o único sem nenhum.
+O `sincronizar.py` daqui não publica um painel: ele **reescreve o `CLAUDE.md` de onze
+repositórios**, por PR automático. Defeito aqui não quebra um dashboard, propaga markdown
+errado para a frota inteira, e o revisor de cada PR vê só o diff final, não a lógica que o
+gerou. Até então a proteção era disciplina: este mesmo README pedia `pytest` antes de mexer
+no script. Pedido escrito não é gate.
+
+Os dois passos além do pytest existem porque o alvo não é este repositório: `sincronizar.py`
+é chamado **como script** pelos outros onze, e `abrir_pr.sh` roda no runner deles. Erro de
+sintaxe em qualquer um dos dois apareceria só na segunda-feira seguinte, dentro de outro
+repositório. `pip install` se limita ao pytest: o script e os testes usam apenas a biblioteca
+padrão, e instalar dependência inexistente seria inventar falha de rede num gate que não
+depende de rede.
