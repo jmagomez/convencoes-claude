@@ -38,7 +38,7 @@ repo-destino/CONVENCOES-COMUNS.md        ← commitado, via PR
 | `sincronizar.py` | compara e escreve. Idempotente, atômico, sem rede |
 | `abrir_pr.sh` | publica o ramo e abre o PR; degrada para um link se não puder |
 | `workflow/sincronizar-convencoes.yml` | o que colar em `.github/workflows/` do destino |
-| `tests/` | 11 testes, nenhum toca a rede |
+| `tests/` | nenhum toca a rede |
 
 ## Pôr um repositório novo no esquema
 

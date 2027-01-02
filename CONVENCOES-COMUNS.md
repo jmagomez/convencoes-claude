@@ -81,6 +81,12 @@ opostas:
 gente, não de paciência.
 > `anp-ppi` (invariante 8), `projeto_bloomberg` (contrato de saída).
 
+**O coletor diz quem é.** O `User-Agent` leva o nome do repositório e o endereço
+dele no GitHub. Não imite navegador, nem para contornar recusa: o disfarce não
+resolveu o bloqueio da ANP e fez o FRED parar de responder por um mês. Se a fonte
+recusar o robô identificado, use o último dado com a data dele e procure a fonte.
+> `anp-ppi`, `ibov-spx-pe`, `vendas-liquidos`, `b3-derivatives` (02/01/2027).
+
 **Alarme só quando há ação possível.** Alarme que toca todo dia sem exigir nada
 ensina a ignorar o alarme — e o próximo, que exigir, vai parecer igual aos
 anteriores. Em `projeto_bloomberg` isso custou 34 rodadas falhando sem que nada
